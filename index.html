@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>StockFlow - Gestão Inteligente de Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 StockFlow</h1>
+            <p>Sistema de Controle de Estoque</p>
+            <button id="toggleTheme" style="margin-top:10px; padding:6px 10px;">🌙 Alternar Tema</button>
+        </header>
+
+        <div class="kpis">
+            <div class="kpi-card">
+                <h3>Total Produtos</h3>
+                <p id="kpiTotalProducts">0</p>
+            </div>
+            <div class="kpi-card">
+                <h3>Total em Estoque</h3>
+                <p id="kpiTotalStock">0</p>
+            </div>
+            <div class="kpi-card">
+                <h3>Estoque Baixo</h3>
+                <p id="kpiLowStock">0</p>
+            </div>
+        </div>
+
+        <section class="card">
+            <h2>Cadastrar Produto</h2>
+            <p id="totalProducts"></p>
+
+            <form id="productForm">
+                <input type="text" id="name" placeholder="Nome do produto" required>
+                <input type="number" id="quantity" placeholder="Quantidade inicial" required>
+                <button type="submit">Adicionar</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <input type="text" id="searchInput" placeholder="Buscar produto..." style="margin-bottom:15px; padding:8px; width:100%;">
+            <h2>Estoque Atual</h2>
+            
+            <button id="exportCSV" style="margin-bottom:15px; padding:8px 12px;">Exportar Relatório CSV</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable">
+                    </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
